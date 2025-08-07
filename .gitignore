@@ -1,0 +1,64 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environment
+venv/
+.env/
+.venv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyCharm files
+.idea/
+
+# VS Code files (optional)
+.vscode/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+coverage.xml
+*.cover
+.pytest_cache/
+
+# MyPy / Pylint / Bandit / Pyright
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+bandit.json
+
+# dotenv
+.env
+.env.*
+
+# Logs
+*.log
+
+# Mac OS
+.DS_Store
+
+# Docker
+*.log
+*.pid
+*.pid.lock
+docker-compose.override.yml
+
+# Redis / MongoDB (if any runtime files are generated)
+dump.rdb
+*.log
