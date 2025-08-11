@@ -4,7 +4,7 @@ from bson import ObjectId
 from pymongo.errors import PyMongoError
 
 from app.db.mongo import tasks_collection
-from app.models.tasks_models import TaskModel, CreateTask
+from app.models.tasks_models import TaskModel, TaskCreateMongo , TaskMongo
 
 logger = logging.getLogger("bookhub")
 
@@ -16,27 +16,24 @@ class TasksRepository:
         user_objectid = ObjectId(user_id)
         tasks_cursor =  tasks_collection.find({"user_id":user_objectid})
         async for task_doc in tasks_cursor:
-            tasks.append(TaskModel(**task_doc))
+            tasks.append(TaskMongo(id=task_doc["_id"],**task_doc))
         return tasks
 
-    async def create_task(self, task:CreateTask):
+    async def create_task(self, task:TaskCreateMongo) -> TaskMongo:
         task_dict = task.model_dump()
-        result = await tasks_collection.insert_one(task_dict)
-        task_dict["_id"] = str(result.inserted_id)
-        task_dict["user_id"] = str(task_dict["user_id"])
-        task_out = TaskModel(**task_dict)
-        return task_out
+        await tasks_collection.insert_one(task_dict)
+        task_mongo = TaskMongo(id=task_dict["_id"],**task_dict)
+        return task_mongo
 
-    async def update_task(self, task_model: TaskModel):
+    async def update_task(self, task_model: TaskMongo):
         task_dict = task_model.model_dump()
-        task_dict["status"] = task_dict["status"].value
-        del task_dict["id"]
+
         await tasks_collection.update_one(
-            {"_id": ObjectId(task_model.id)},
+            {"_id": task_model._id},
             {"$set":task_dict}
         )
-        task_out = TaskModel(**task_model.model_dump(by_alias=True))
-        return task_out
+
+        return task_model
 
 
     async def delete_task(self,task_id: str):

@@ -1,6 +1,7 @@
 # FastAPI core
 fastapi==0.111.0
 uvicorn[standard]==0.30.0
+pydantic-settings
 
 # Async MongoDB
 motor==3.3.1
