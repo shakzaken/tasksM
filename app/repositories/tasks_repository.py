@@ -1,4 +1,5 @@
 import logging
+from typing import List
 
 from bson import ObjectId
 from pymongo.errors import PyMongoError
@@ -11,7 +12,7 @@ logger = logging.getLogger("bookhub")
 class TasksRepository:
 
 
-    async def get_tasks(self,user_id: str):
+    async def get_tasks(self,user_id: str) -> List[TaskMongo]:
         tasks = []
         user_objectid = ObjectId(user_id)
         tasks_cursor =  tasks_collection.find({"user_id":user_objectid})

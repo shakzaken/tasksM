@@ -1,5 +1,4 @@
 import logging
-from typing import Dict
 
 from fastapi import HTTPException
 from redis.asyncio import Redis
@@ -9,7 +8,7 @@ from app.repositories.tasks_repository import TasksRepository
 from pymongo.errors import PyMongoError
 
 
-logger = logging.getLogger("bookhub")
+logger = logging.getLogger("tasks_service")
 
 class TasksService:
 
@@ -24,7 +23,6 @@ class TasksService:
         tasks_ids = await self.redis_client.smembers(f"user:{user_id}/tasks")
         if not tasks_ids:
             return []
-            #todo handle this
         keys = [f"task:{task_id}" for task_id in tasks_ids]
         values = await self.redis_client.mget(*keys)
         tasks_redis = [TaskRedis.model_validate_json(task) for task in values]

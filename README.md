@@ -26,8 +26,7 @@ Main features include:
 
 ### Tasks
 - **POST** `/tasks` – Create a new task.  
-- **GET** `/tasks` – List all tasks for the authenticated user.  
-- **GET** `/tasks/{id}` – Retrieve details of a specific task.  
+- **GET** `/tasks` – List all tasks for the authenticated user.
 - **PUT** `/tasks/{id}` – Update an existing task.  
 - **DELETE** `/tasks/{id}` – Delete a task.  
 
